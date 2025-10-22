@@ -295,7 +295,7 @@ function validateForm(data) {
 
 // إرسال رسالة واتساب
 function sendWhatsAppMessage(data) {
-  const phoneNumber = '966504232414';
+  const phoneNumber = '966501770834'; // رقم الواتساب المستلم
   const message = `
  *طلب قطعة مستعملة*
 ━━━━━━━━━━━━━━━
@@ -303,9 +303,9 @@ function sendWhatsAppMessage(data) {
  *الموديل:* ${data.model}
  *السنة:* ${data.year}
  *القطعة المطلوبة:* ${data.part}
-${data.notes ? `\n📝 *ملاحظات:* ${data.notes}` : ''}
+${data.notes ? `\n *ملاحظات:* ${data.notes}` : ''}
 ━━━━━━━━━━━━━━━
-⏰ تم الإرسال: ${new Date().toLocaleString('ar-SA')}
+ تم الإرسال: ${new Date().toLocaleString('ar-SA')}
   `.trim();
 
   const encodedMessage = encodeURIComponent(message);
