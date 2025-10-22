@@ -309,7 +309,7 @@ ${data.notes ? `\n📝 *ملاحظات:* ${data.notes}` : ''}
   `.trim();
 
   const encodedMessage = encodeURIComponent(message);
-const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
   const submitBtn = document.querySelector('.btn-submit');
   if (submitBtn) {
@@ -318,16 +318,21 @@ const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
     const originalText = submitBtn.innerHTML;
     submitBtn.innerHTML = '<span>جاري الإرسال...</span>';
 
+    // فتح الرابط مباشرة بعد 500ms لإظهار الرسالة
     setTimeout(() => {
-      window.open(whatsappUrl, '_blank');
-      showNotification('تم فتح واتساب بنجاح! أكمل إرسال الرسالة من التطبيق', 'success');
+      window.location.href = whatsappUrl; // أفضل للجوال
+      // إذا أردت فتحه في تبويب جديد بدل نفس الصفحة، استخدم:
+      // window.open(whatsappUrl, '_blank');
+      
       submitBtn.classList.remove('loading');
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
       document.getElementById('orderForm').reset();
-    }, 1000);
+      showNotification('تم فتح واتساب بنجاح! أكمل إرسال الرسالة من التطبيق', 'success');
+    }, 500);
   }
 }
+
 
 // إظهار إشعار
 function showNotification(message, type = 'info') {
