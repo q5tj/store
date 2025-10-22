@@ -309,7 +309,7 @@ ${data.notes ? `\n📝 *ملاحظات:* ${data.notes}` : ''}
   `.trim();
 
   const encodedMessage = encodeURIComponent(message);
-  const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
   const submitBtn = document.querySelector('.btn-submit');
   if (submitBtn) {
