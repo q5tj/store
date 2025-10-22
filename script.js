@@ -297,12 +297,12 @@ function validateForm(data) {
 function sendWhatsAppMessage(data) {
   const phoneNumber = '966504232414';
   const message = `
-🚗 *طلب قطعة مستعملة*
+ *طلب قطعة مستعملة*
 ━━━━━━━━━━━━━━━
-📌 *اسم السيارة:* ${data.make}
-📌 *الموديل:* ${data.model}
-📌 *السنة:* ${data.year}
-📌 *القطعة المطلوبة:* ${data.part}
+ *اسم السيارة:* ${data.make}
+ *الموديل:* ${data.model}
+ *السنة:* ${data.year}
+ *القطعة المطلوبة:* ${data.part}
 ${data.notes ? `\n📝 *ملاحظات:* ${data.notes}` : ''}
 ━━━━━━━━━━━━━━━
 ⏰ تم الإرسال: ${new Date().toLocaleString('ar-SA')}
@@ -322,7 +322,7 @@ ${data.notes ? `\n📝 *ملاحظات:* ${data.notes}` : ''}
     setTimeout(() => {
       window.location.href = whatsappUrl; // أفضل للجوال
       // إذا أردت فتحه في تبويب جديد بدل نفس الصفحة، استخدم:
-      // window.open(whatsappUrl, '_blank');
+      window.open(whatsappUrl, '_blank');
       
       submitBtn.classList.remove('loading');
       submitBtn.disabled = false;
